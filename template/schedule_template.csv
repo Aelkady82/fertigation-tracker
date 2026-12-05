@@ -1,0 +1,4 @@
+date,product,quantity,unit,irrigation_start,irrigation_end,notes
+2026-07-03,Product A,12,kg,06:00,08:30,
+2026-07-03,Product B,4,L,06:00,08:30,
+2026-07-04,Product A,10,kg,06:00,08:15,
