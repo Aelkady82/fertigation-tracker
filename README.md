@@ -25,9 +25,38 @@ python fertigation_report.py template/schedule_template.csv report.xlsx
 
 Quantities are never added across different units.
 
+## Web app (PWA)
+
+A dependency-free web app in `web/` for logging irrigation windows and fertigation products per zone, with monthly totals. It runs in any modern browser and can be installed on a phone home screen. Data is stored in the browser's localStorage on that device.
+
+Features:
+
+- Zones (add, delete when unused)
+- Entries with an irrigation window (start/end), a fertigation product (quantity and unit), or both
+- Report: fertigation totals per month, product and unit; irrigation hours per zone and month
+- CSV import (the template format above, plus an optional `zone` column) and CSV export
+- Offline after first load (service worker)
+
+Run it locally:
+
+```bash
+python3 -m http.server 8000 --directory web
+# then open http://localhost:8000
+```
+
+Service workers need HTTPS or localhost, so host the `web/` folder on a static host to use it on phones.
+
+Run the unit tests (Node 18+):
+
+```bash
+npm test
+```
+
 ## Status
 
-Early version. Reads CSV only. Importing PDF or Odoo exports is not included yet.
+- Web app: MVP. Single-device storage, no accounts or sync yet. UI is in English; names and notes accept Arabic text.
+- Python CLI: reads CSV only, writes Excel. PDF and Odoo imports are not included yet.
+- Overnight irrigation windows (crossing midnight) are not supported yet.
 
 ## License
 

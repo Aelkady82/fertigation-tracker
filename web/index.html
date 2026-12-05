@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f4e78">
+  <meta name="description" content="Track irrigation and fertigation by zone, and report monthly totals.">
+  <title>Fertigation Tracker</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Fertigation Tracker</h1>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="log" aria-selected="true">Log</button>
+      <button role="tab" data-tab="report" aria-selected="false">Report</button>
+      <button role="tab" data-tab="setup" aria-selected="false">Zones &amp; data</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- LOG -->
+    <section id="tab-log" class="panel">
+      <form id="entry-form" class="card" novalidate>
+        <h2>New entry</h2>
+
+        <label>Date
+          <input type="date" name="date" required>
+        </label>
+
+        <label>Zone
+          <select name="zoneId" required></select>
+        </label>
+
+        <fieldset>
+          <legend>What happened</legend>
+          <label class="check"><input type="checkbox" name="withIrrigation"> Irrigation window</label>
+          <div class="sub" data-group="irrigation">
+            <label>Start <input type="time" name="start"></label>
+            <label>End <input type="time" name="end"></label>
+          </div>
+          <label class="check"><input type="checkbox" name="withFertigation"> Fertigation product</label>
+          <div class="sub" data-group="fertigation" hidden>
+            <label>Product <input type="text" name="product" maxlength="80" dir="auto" placeholder="e.g. Calcium nitrate"></label>
+            <div class="row">
+              <label>Quantity <input type="number" name="quantity" min="0" step="any" inputmode="decimal"></label>
+              <label>Unit <input type="text" name="unit" maxlength="12" placeholder="kg, L, g, mL"></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <label>Notes <input type="text" name="notes" maxlength="200" dir="auto"></label>
+
+        <p id="entry-errors" class="error" role="alert" hidden></p>
+        <button type="submit" class="primary">Save entry</button>
+      </form>
+
+      <section class="card">
+        <h2>Recent entries</h2>
+        <p id="entries-empty" class="muted" hidden>No entries yet.</p>
+        <ul id="entries" class="list"></ul>
+      </section>
+    </section>
+
+    <!-- REPORT -->
+    <section id="tab-report" class="panel" hidden>
+      <section class="card">
+        <h2>Fertigation totals</h2>
+        <p class="muted">Totals per month, product and unit. Different units are never added together.</p>
+        <div class="table-wrap">
+          <table id="fert-table">
+            <thead><tr><th>Month</th><th>Product</th><th>Unit</th><th>Quantity</th><th>Days</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p id="fert-empty" class="muted" hidden>No fertigation entries yet.</p>
+      </section>
+
+      <section class="card">
+        <h2>Irrigation by zone</h2>
+        <div class="table-wrap">
+          <table id="irr-table">
+            <thead><tr><th>Month</th><th>Zone</th><th>Hours</th><th>Events</th><th>Days</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p id="irr-empty" class="muted" hidden>No irrigation entries yet.</p>
+      </section>
+    </section>
+
+    <!-- SETUP -->
+    <section id="tab-setup" class="panel" hidden>
+      <section class="card">
+        <h2>Zones</h2>
+        <form id="zone-form" class="inline">
+          <input type="text" name="name" maxlength="60" placeholder="New zone name" required dir="auto">
+          <button type="submit">Add</button>
+        </form>
+        <p id="zone-error" class="error" role="alert" hidden></p>
+        <ul id="zones" class="list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Import CSV</h2>
+        <p class="muted">Accepts the template format (date, product, quantity, unit, irrigation_start, irrigation_end, notes). An optional <code>zone</code> column maps rows to zones by name; unknown names create a new zone.</p>
+        <label>Zone for rows without a zone column
+          <select id="import-default-zone"></select>
+        </label>
+        <input type="file" id="import-file" accept=".csv,text/csv">
+        <div id="import-result" class="muted" role="status"></div>
+      </section>
+
+      <section class="card">
+        <h2>Export</h2>
+        <button id="export-btn" type="button">Download CSV</button>
+      </section>
+
+      <section class="card danger">
+        <h2>Data on this device</h2>
+        <p class="muted">Data is stored in this browser only. Export a CSV backup before clearing it.</p>
+        <button id="clear-btn" type="button">Erase all data</button>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

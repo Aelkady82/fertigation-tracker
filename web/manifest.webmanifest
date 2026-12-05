@@ -1,0 +1,13 @@
+{
+  "name": "Fertigation Tracker",
+  "short_name": "Fertigation",
+  "description": "Track irrigation and fertigation by zone, and report monthly totals.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7f5",
+  "theme_color": "#1f4e78",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

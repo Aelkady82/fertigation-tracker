@@ -1,0 +1,11 @@
+{
+  "name": "fertigation-tracker",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Irrigation and fertigation tracker (web/PWA)",
+  "scripts": {
+    "test": "node --test web/test/*.test.js"
+  },
+  "license": "MIT"
+}
